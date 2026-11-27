@@ -28,12 +28,198 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            btnBaglan = new Button();
+            btnBaglantiKes = new Button();
+            lblUsername = new Label();
+            lblIp = new Label();
+            txtPort = new Label();
+            panel1 = new Panel();
+            panel2 = new Panel();
+            textBox1 = new TextBox();
+            txtMesajlar = new TextBox();
+            btnGonder = new Button();
+            lstMesajlar = new ListBox();
+            lblStatus = new Label();
+            txtUsername = new TextBox();
+            txtIp = new TextBox();
+            panel1.SuspendLayout();
+            panel2.SuspendLayout();
+            SuspendLayout();
+            // 
+            // btnBaglan
+            // 
+            btnBaglan.Location = new Point(589, 33);
+            btnBaglan.Name = "btnBaglan";
+            btnBaglan.Size = new Size(75, 23);
+            btnBaglan.TabIndex = 0;
+            btnBaglan.Text = "Bağlan";
+            btnBaglan.UseVisualStyleBackColor = true;
+            // 
+            // btnBaglantiKes
+            // 
+            btnBaglantiKes.Enabled = false;
+            btnBaglantiKes.FlatStyle = FlatStyle.Popup;
+            btnBaglantiKes.Location = new Point(684, 33);
+            btnBaglantiKes.Name = "btnBaglantiKes";
+            btnBaglantiKes.Size = new Size(104, 23);
+            btnBaglantiKes.TabIndex = 1;
+            btnBaglantiKes.Text = "Bağlantıyı Kes";
+            btnBaglantiKes.UseVisualStyleBackColor = true;
+            // 
+            // lblUsername
+            // 
+            lblUsername.AutoSize = true;
+            lblUsername.Location = new Point(12, 40);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(73, 15);
+            lblUsername.TabIndex = 2;
+            lblUsername.Text = "Kullanıcı Adı";
+            // 
+            // lblIp
+            // 
+            lblIp.AutoSize = true;
+            lblIp.Location = new Point(239, 40);
+            lblIp.Name = "lblIp";
+            lblIp.Size = new Size(60, 15);
+            lblIp.TabIndex = 3;
+            lblIp.Text = "Sunucu IP";
+            // 
+            // txtPort
+            // 
+            txtPort.AutoSize = true;
+            txtPort.Location = new Point(433, 40);
+            txtPort.Name = "txtPort";
+            txtPort.Size = new Size(29, 15);
+            txtPort.TabIndex = 4;
+            txtPort.Text = "Port";
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(lblStatus);
+            panel1.Controls.Add(btnGonder);
+            panel1.Controls.Add(txtMesajlar);
+            panel1.Dock = DockStyle.Bottom;
+            panel1.Location = new Point(0, 389);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(800, 61);
+            panel1.TabIndex = 5;
+            // 
+            // panel2
+            // 
+            panel2.Controls.Add(txtIp);
+            panel2.Controls.Add(txtUsername);
+            panel2.Controls.Add(textBox1);
+            panel2.Controls.Add(lblUsername);
+            panel2.Controls.Add(btnBaglantiKes);
+            panel2.Controls.Add(lblIp);
+            panel2.Controls.Add(btnBaglan);
+            panel2.Controls.Add(txtPort);
+            panel2.Dock = DockStyle.Top;
+            panel2.Location = new Point(0, 0);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(800, 87);
+            panel2.TabIndex = 6;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(468, 34);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(100, 23);
+            textBox1.TabIndex = 7;
+            textBox1.Text = "5000";
+            // 
+            // txtMesajlar
+            // 
+            txtMesajlar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtMesajlar.Enabled = false;
+            txtMesajlar.Location = new Point(124, 23);
+            txtMesajlar.Name = "txtMesajlar";
+            txtMesajlar.Size = new Size(529, 23);
+            txtMesajlar.TabIndex = 7;
+            // 
+            // btnGonder
+            // 
+            btnGonder.Anchor = AnchorStyles.Right;
+            btnGonder.Enabled = false;
+            btnGonder.Location = new Point(674, 23);
+            btnGonder.Name = "btnGonder";
+            btnGonder.Size = new Size(105, 23);
+            btnGonder.TabIndex = 7;
+            btnGonder.Text = "Mesaj Gönder";
+            btnGonder.UseVisualStyleBackColor = true;
+            // 
+            // lstMesajlar
+            // 
+            lstMesajlar.Dock = DockStyle.Fill;
+            lstMesajlar.FormattingEnabled = true;
+            lstMesajlar.Location = new Point(0, 87);
+            lstMesajlar.Name = "lstMesajlar";
+            lstMesajlar.Size = new Size(800, 302);
+            lstMesajlar.TabIndex = 7;
+            // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.Location = new Point(12, 26);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(106, 15);
+            lblStatus.TabIndex = 8;
+            lblStatus.Text = "Durum: Bağlı Değil";
+            // 
+            // txtUsername
+            // 
+            txtUsername.Location = new Point(91, 33);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(127, 23);
+            txtUsername.TabIndex = 8;
+            // 
+            // txtIp
+            // 
+            txtIp.Location = new Point(305, 32);
+            txtIp.Name = "txtIp";
+            txtIp.Size = new Size(100, 23);
+            txtIp.TabIndex = 8;
+            txtIp.Text = "127.0.0.1";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(lstMesajlar);
+            Controls.Add(panel2);
+            Controls.Add(panel1);
+            Name = "Form1";
             Text = "Form1";
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button button1;
+        private Button button2;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Panel panel1;
+        private Label txtPort;
+        private Panel panel2;
+        private TextBox textBox1;
+        private Button btnBaglan;
+        private Button btnBaglantiKes;
+        private TextBox textBox2;
+        private ListBox txtMesaj;
+        private Label lblStatus;
+        private Button btnGonder;
+        private TextBox txtMesajlar;
+        private ListBox lstMesajlar;
+        private TextBox txtUsername;
+        private TextBox txtIp;
+        private Label lblUsername;
+        private Label lblIp;
     }
 }
