@@ -32,10 +32,10 @@
             btnBaglantiKes = new Button();
             lblUsername = new Label();
             lblIp = new Label();
-            txtPort = new Label();
+            lblPort = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
-            textBox1 = new TextBox();
+            txtPort = new TextBox();
             txtMesajlar = new TextBox();
             btnGonder = new Button();
             lstMesajlar = new ListBox();
@@ -54,6 +54,7 @@
             btnBaglan.TabIndex = 0;
             btnBaglan.Text = "Bağlan";
             btnBaglan.UseVisualStyleBackColor = true;
+            btnBaglan.Click += btnBaglan_Click;
             // 
             // btnBaglantiKes
             // 
@@ -84,14 +85,14 @@
             lblIp.TabIndex = 3;
             lblIp.Text = "Sunucu IP";
             // 
-            // txtPort
+            // lblPort
             // 
-            txtPort.AutoSize = true;
-            txtPort.Location = new Point(433, 40);
-            txtPort.Name = "txtPort";
-            txtPort.Size = new Size(29, 15);
-            txtPort.TabIndex = 4;
-            txtPort.Text = "Port";
+            lblPort.AutoSize = true;
+            lblPort.Location = new Point(433, 40);
+            lblPort.Name = "lblPort";
+            lblPort.Size = new Size(29, 15);
+            lblPort.TabIndex = 4;
+            lblPort.Text = "Port";
             // 
             // panel1
             // 
@@ -108,25 +109,25 @@
             // 
             panel2.Controls.Add(txtIp);
             panel2.Controls.Add(txtUsername);
-            panel2.Controls.Add(textBox1);
+            panel2.Controls.Add(txtPort);
             panel2.Controls.Add(lblUsername);
             panel2.Controls.Add(btnBaglantiKes);
             panel2.Controls.Add(lblIp);
             panel2.Controls.Add(btnBaglan);
-            panel2.Controls.Add(txtPort);
+            panel2.Controls.Add(lblPort);
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(0, 0);
             panel2.Name = "panel2";
             panel2.Size = new Size(800, 87);
             panel2.TabIndex = 6;
             // 
-            // textBox1
+            // txtPort
             // 
-            textBox1.Location = new Point(468, 34);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 7;
-            textBox1.Text = "5000";
+            txtPort.Location = new Point(468, 34);
+            txtPort.Name = "txtPort";
+            txtPort.Size = new Size(100, 23);
+            txtPort.TabIndex = 7;
+            txtPort.Text = "5000";
             // 
             // txtMesajlar
             // 
@@ -190,7 +191,7 @@
             Controls.Add(panel2);
             Controls.Add(panel1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "ChatApp - Client";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -206,9 +207,9 @@
         private Label label2;
         private Label label3;
         private Panel panel1;
-        private Label txtPort;
+        private Label lblPort;
         private Panel panel2;
-        private TextBox textBox1;
+        private TextBox txtPort;
         private Button btnBaglan;
         private Button btnBaglantiKes;
         private TextBox textBox2;
