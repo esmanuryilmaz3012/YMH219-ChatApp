@@ -34,14 +34,14 @@
             lblIp = new Label();
             lblPort = new Label();
             panel1 = new Panel();
-            panel2 = new Panel();
-            txtPort = new TextBox();
-            txtMesajlar = new TextBox();
-            btnGonder = new Button();
-            lstMesajlar = new ListBox();
             lblStatus = new Label();
-            txtUsername = new TextBox();
+            btnGonder = new Button();
+            txtMesajlar = new TextBox();
+            panel2 = new Panel();
             txtIp = new TextBox();
+            txtUsername = new TextBox();
+            txtPort = new TextBox();
+            lstMesajlar = new ListBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -105,6 +105,35 @@
             panel1.Size = new Size(800, 61);
             panel1.TabIndex = 5;
             // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.Location = new Point(12, 26);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(106, 15);
+            lblStatus.TabIndex = 8;
+            lblStatus.Text = "Durum: Bağlı Değil";
+            // 
+            // btnGonder
+            // 
+            btnGonder.Anchor = AnchorStyles.Right;
+            btnGonder.Enabled = false;
+            btnGonder.Location = new Point(674, 23);
+            btnGonder.Name = "btnGonder";
+            btnGonder.Size = new Size(105, 23);
+            btnGonder.TabIndex = 7;
+            btnGonder.Text = "Mesaj Gönder";
+            btnGonder.UseVisualStyleBackColor = true;
+            // 
+            // txtMesajlar
+            // 
+            txtMesajlar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtMesajlar.Enabled = false;
+            txtMesajlar.Location = new Point(124, 23);
+            txtMesajlar.Name = "txtMesajlar";
+            txtMesajlar.Size = new Size(529, 23);
+            txtMesajlar.TabIndex = 7;
+            // 
             // panel2
             // 
             panel2.Controls.Add(txtIp);
@@ -121,6 +150,21 @@
             panel2.Size = new Size(800, 87);
             panel2.TabIndex = 6;
             // 
+            // txtIp
+            // 
+            txtIp.Location = new Point(305, 32);
+            txtIp.Name = "txtIp";
+            txtIp.Size = new Size(100, 23);
+            txtIp.TabIndex = 8;
+            txtIp.Text = "127.0.0.1";
+            // 
+            // txtUsername
+            // 
+            txtUsername.Location = new Point(91, 33);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(127, 23);
+            txtUsername.TabIndex = 8;
+            // 
             // txtPort
             // 
             txtPort.Location = new Point(468, 34);
@@ -128,26 +172,6 @@
             txtPort.Size = new Size(100, 23);
             txtPort.TabIndex = 7;
             txtPort.Text = "5000";
-            // 
-            // txtMesajlar
-            // 
-            txtMesajlar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            txtMesajlar.Enabled = false;
-            txtMesajlar.Location = new Point(124, 23);
-            txtMesajlar.Name = "txtMesajlar";
-            txtMesajlar.Size = new Size(529, 23);
-            txtMesajlar.TabIndex = 7;
-            // 
-            // btnGonder
-            // 
-            btnGonder.Anchor = AnchorStyles.Right;
-            btnGonder.Enabled = false;
-            btnGonder.Location = new Point(674, 23);
-            btnGonder.Name = "btnGonder";
-            btnGonder.Size = new Size(105, 23);
-            btnGonder.TabIndex = 7;
-            btnGonder.Text = "Mesaj Gönder";
-            btnGonder.UseVisualStyleBackColor = true;
             // 
             // lstMesajlar
             // 
@@ -157,30 +181,6 @@
             lstMesajlar.Name = "lstMesajlar";
             lstMesajlar.Size = new Size(800, 302);
             lstMesajlar.TabIndex = 7;
-            // 
-            // lblStatus
-            // 
-            lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(12, 26);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(106, 15);
-            lblStatus.TabIndex = 8;
-            lblStatus.Text = "Durum: Bağlı Değil";
-            // 
-            // txtUsername
-            // 
-            txtUsername.Location = new Point(91, 33);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(127, 23);
-            txtUsername.TabIndex = 8;
-            // 
-            // txtIp
-            // 
-            txtIp.Location = new Point(305, 32);
-            txtIp.Name = "txtIp";
-            txtIp.Size = new Size(100, 23);
-            txtIp.TabIndex = 8;
-            txtIp.Text = "127.0.0.1";
             // 
             // Form1
             // 

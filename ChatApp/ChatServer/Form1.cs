@@ -8,12 +8,12 @@ namespace ChatServer
     {
         private TcpListener? listener;
         private CancellationTokenSource? cts;
-        private readonly List<TcpClient> bagliIstemciler = new();
+        private readonly List<ConnectedClient> bagliIstemciler = new();
         public Form1()
         {
             InitializeComponent();
         }
-
+       
         private async void btnBaslat_Click(object sender, EventArgs e)
         {
             // 1. Port kontrolü
@@ -47,62 +47,95 @@ namespace ChatServer
                 ResetUi();
             }
         }
+        private void btnDurdur_Click(object sender, EventArgs e)
+        {
+            cts?.Cancel();
+            listener?.Stop();
+
+            foreach (var istemci in bagliIstemciler.ToArray())
+                istemci.Tcp.Close();
+            bagliIstemciler.Clear();
+
+            ResetUi();
+        }
         private async Task AcceptClientsAsync(CancellationToken token)
         {
             while (!token.IsCancellationRequested)
             {
                 try
                 {
-                    TcpClient client = await listener!.AcceptTcpClientAsync(token);
-                    bagliIstemciler.Add(client);
-
-                    // İstemciyi arka planda işle, döngü yeni bağlantıları kabul etmeye devam etsin
-                    _ = HandleClientAsync(client, token);
+                    TcpClient tcp = await listener!.AcceptTcpClientAsync(token);
+                    var istemci = new ConnectedClient(tcp);
+                    bagliIstemciler.Add(istemci);
+                    _ = HandleClientAsync(istemci);
                 }
-                catch (OperationCanceledException)
-                {
-                    break;
-                }
-                catch (ObjectDisposedException)
-                {
-                    break;
-                }
-                catch (SocketException)
-                {
-                    break;
-                }
+                catch (OperationCanceledException) { break; }
+                catch (ObjectDisposedException) { break; }
+                catch (SocketException) { break; }
             }
         }
-        private async Task HandleClientAsync(TcpClient client, CancellationToken token)
+        private class ConnectedClient
         {
-            string adres = client.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
+            public TcpClient Tcp { get; }
+            public StreamReader Reader { get; }
+            public StreamWriter Writer { get; }
+            public string Name { get; set; } = "";
+
+            public ConnectedClient(TcpClient tcp)
+            {
+                Tcp = tcp;
+                var stream = tcp.GetStream();
+                Reader = new StreamReader(stream);
+                Writer = new StreamWriter(stream) { AutoFlush = true };
+            }
+        }
+        private async Task HandleClientAsync(ConnectedClient istemci)
+        {
+            string adres = istemci.Tcp.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
 
             try
             {
-                var reader = new StreamReader(client.GetStream());
-
                 // İlk satır kullanıcı adı
-                string? kullaniciAdi = await reader.ReadLineAsync(token);
+                string? ad = await istemci.Reader.ReadLineAsync();
+                if (string.IsNullOrWhiteSpace(ad))
+                    return;
 
-                if (!string.IsNullOrWhiteSpace(kullaniciAdi))
+                istemci.Name = ad.Trim();
+                lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {istemci.Name} ({adres}) bağlandı");
+
+                // Sonraki satırlar mesaj
+                string? satir;
+                while ((satir = await istemci.Reader.ReadLineAsync()) != null)
                 {
-                    lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {kullaniciAdi} ({adres})");
+                    string yayin = $"{DateTime.Now:HH:mm:ss} - {istemci.Name}: {satir}";
+                    lstClients.Items.Add(yayin);
+                    await YayinlaAsync(yayin, istemci);
                 }
             }
-            catch (IOException)
+            catch (IOException) { }
+            catch (ObjectDisposedException) { }
+            finally
             {
-                // İstemci aniden bağlantıyı kapattı
-            }
-            catch (OperationCanceledException)
-            {
-                // Sunucu durduruldu
+                bagliIstemciler.Remove(istemci);
+                if (istemci.Name != "")
+                    lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {istemci.Name} ayrıldı");
+                istemci.Tcp.Close();
             }
         }
-        private void btnDurdur_Click(object sender, EventArgs e)
+        private async Task YayinlaAsync(string mesaj, ConnectedClient gonderen)
         {
-            cts?.Cancel();      // Döngüye "dur" sinyali gönder
-            listener?.Stop();   // Dinleyiciyi kapat, bekleyen AcceptTcpClientAsync'i kır
-            ResetUi();
+            foreach (var diger in bagliIstemciler.ToArray())
+            {
+                if (diger == gonderen || diger.Name == "")
+                    continue;
+
+                try
+                {
+                    await diger.Writer.WriteLineAsync(mesaj);
+                }
+                catch (IOException) { }
+                catch (ObjectDisposedException) { }
+            }
         }
 
         private void ResetUi()
