@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.IO;
 
 namespace ChatServer
 {
@@ -7,6 +8,7 @@ namespace ChatServer
     {
         private TcpListener? listener;
         private CancellationTokenSource? cts;
+        private readonly List<TcpClient> bagliIstemciler = new();
         public Form1()
         {
             InitializeComponent();
@@ -51,25 +53,49 @@ namespace ChatServer
             {
                 try
                 {
-                    // Bir istemci bağlanana kadar bekler
                     TcpClient client = await listener!.AcceptTcpClientAsync(token);
+                    bagliIstemciler.Add(client);
 
-                    // Şimdilik sadece bağlantı bilgisini listeye ekliyoruz
-                    string adres = client.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
-                    lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {adres}");
+                    // İstemciyi arka planda işle, döngü yeni bağlantıları kabul etmeye devam etsin
+                    _ = HandleClientAsync(client, token);
                 }
                 catch (OperationCanceledException)
                 {
-                    break; // Durdur'a basıldı
+                    break;
                 }
                 catch (ObjectDisposedException)
                 {
-                    break; // Listener durduruldu
+                    break;
                 }
                 catch (SocketException)
                 {
-                    break; // Ağ hatası, döngüden çık
+                    break;
                 }
+            }
+        }
+        private async Task HandleClientAsync(TcpClient client, CancellationToken token)
+        {
+            string adres = client.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
+
+            try
+            {
+                var reader = new StreamReader(client.GetStream());
+
+                // İlk satır kullanıcı adı
+                string? kullaniciAdi = await reader.ReadLineAsync(token);
+
+                if (!string.IsNullOrWhiteSpace(kullaniciAdi))
+                {
+                    lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {kullaniciAdi} ({adres})");
+                }
+            }
+            catch (IOException)
+            {
+                // İstemci aniden bağlantıyı kapattı
+            }
+            catch (OperationCanceledException)
+            {
+                // Sunucu durduruldu
             }
         }
         private void btnDurdur_Click(object sender, EventArgs e)

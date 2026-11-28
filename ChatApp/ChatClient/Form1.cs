@@ -1,10 +1,12 @@
 using System.Net.Sockets;
+using System.IO;
 
 namespace ChatClient
 {
     public partial class Form1 : Form
     {
         private TcpClient? client;
+        private StreamWriter? writer;
         public Form1()
         {
             InitializeComponent();
@@ -27,11 +29,19 @@ namespace ChatClient
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
+            
             try
             {
                 client = new TcpClient();
                 await client.ConnectAsync(txtIp.Text, port);
+                // Bağlantının üzerinden bir yazıcı oluştur
+                writer = new StreamWriter(client.GetStream()) { AutoFlush = true };
+
+                // Kullanıcı adını ilk satır olarak gönder
+                await writer.WriteLineAsync(txtUsername.Text.Trim());
+
+                // Bağlandıktan sonra ad değiştirilmesin
+                txtUsername.Enabled = false;
 
                 lblStatus.Text = $"Durum: Bağlı ({txtIp.Text}:{port})";
                 btnBaglan.Enabled = false;
