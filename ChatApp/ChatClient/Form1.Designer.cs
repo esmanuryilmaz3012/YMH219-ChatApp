@@ -66,6 +66,7 @@
             btnBaglantiKes.TabIndex = 1;
             btnBaglantiKes.Text = "Bağlantıyı Kes";
             btnBaglantiKes.UseVisualStyleBackColor = true;
+            btnBaglantiKes.Click += btnBaglantiKes_Click;
             // 
             // lblUsername
             // 
@@ -124,14 +125,15 @@
             btnGonder.TabIndex = 7;
             btnGonder.Text = "Mesaj Gönder";
             btnGonder.UseVisualStyleBackColor = true;
+            btnGonder.Click += btnGonder_Click;
             // 
             // txtMesajlar
             // 
             txtMesajlar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtMesajlar.Enabled = false;
-            txtMesajlar.Location = new Point(124, 23);
+            txtMesajlar.Location = new Point(169, 23);
             txtMesajlar.Name = "txtMesajlar";
-            txtMesajlar.Size = new Size(529, 23);
+            txtMesajlar.Size = new Size(484, 23);
             txtMesajlar.TabIndex = 7;
             // 
             // panel2

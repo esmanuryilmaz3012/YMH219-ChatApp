@@ -126,9 +126,9 @@
             // 
             lstBagliIstemciler.Dock = DockStyle.Right;
             lstBagliIstemciler.FormattingEnabled = true;
-            lstBagliIstemciler.Location = new Point(680, 80);
+            lstBagliIstemciler.Location = new Point(646, 80);
             lstBagliIstemciler.Name = "lstBagliIstemciler";
-            lstBagliIstemciler.Size = new Size(120, 317);
+            lstBagliIstemciler.Size = new Size(154, 317);
             lstBagliIstemciler.TabIndex = 3;
             // 
             // Form1
