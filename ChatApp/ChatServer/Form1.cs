@@ -55,6 +55,7 @@ namespace ChatServer
             foreach (var istemci in bagliIstemciler.ToArray())
                 istemci.Tcp.Close();
             bagliIstemciler.Clear();
+            GuncelleBagliIstemciListesi();
 
             ResetUi();
         }
@@ -101,6 +102,7 @@ namespace ChatServer
                     return;
 
                 istemci.Name = ad.Trim();
+                GuncelleBagliIstemciListesi();
                 lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {istemci.Name} ({adres}) bağlandı");
 
                 // Sonraki satırlar mesaj
@@ -117,6 +119,8 @@ namespace ChatServer
             finally
             {
                 bagliIstemciler.Remove(istemci);
+                GuncelleBagliIstemciListesi();
+
                 if (istemci.Name != "")
                     lstClients.Items.Add($"{DateTime.Now:HH:mm:ss} - {istemci.Name} ayrıldı");
                 istemci.Tcp.Close();
@@ -135,6 +139,18 @@ namespace ChatServer
                 }
                 catch (IOException) { }
                 catch (ObjectDisposedException) { }
+            }
+        }
+        private void GuncelleBagliIstemciListesi()
+        {
+            lstBagliIstemciler.Items.Clear();
+            foreach (var istemci in bagliIstemciler)
+            {
+                if (istemci.Name == "")
+                    continue;
+
+                string adres = istemci.Tcp.Client.RemoteEndPoint?.ToString() ?? "-";
+                lstBagliIstemciler.Items.Add($"{istemci.Name} - {adres}");
             }
         }
 

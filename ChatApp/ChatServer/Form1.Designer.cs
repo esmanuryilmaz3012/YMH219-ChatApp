@@ -36,6 +36,7 @@
             lblStatus = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
+            lstBagliIstemciler = new ListBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -121,11 +122,21 @@
             panel2.Size = new Size(800, 53);
             panel2.TabIndex = 7;
             // 
+            // lstBagliIstemciler
+            // 
+            lstBagliIstemciler.Dock = DockStyle.Right;
+            lstBagliIstemciler.FormattingEnabled = true;
+            lstBagliIstemciler.Location = new Point(680, 80);
+            lstBagliIstemciler.Name = "lstBagliIstemciler";
+            lstBagliIstemciler.Size = new Size(120, 317);
+            lstBagliIstemciler.TabIndex = 3;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(lstBagliIstemciler);
             Controls.Add(lstClients);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -148,5 +159,6 @@
         private Label lblStatus;
         private Panel panel1;
         private Panel panel2;
+        private ListBox lstBagliIstemciler;
     }
 }
